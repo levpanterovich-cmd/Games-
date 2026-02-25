@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Топ-10 игр про аквапарки | GitHub Pages</title>
+    <!-- Подключаем шрифт Google Fonts для красоты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Подключаем Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
+            color: #0c4a6e;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 3rem 3rem 2rem 2rem;
+            box-shadow: 0 25px 50px -12px rgba(2, 84, 115, 0.4);
+            padding: 2rem 2rem 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* Водная тема для заголовка */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0369a1, #0284c7, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            border-bottom: 4px solid #7dd3fc;
+            border-radius: 2px;
+        }
+
+        .header h1 i {
+            color: #0ea5e9;
+            margin-right: 12px;
+            background: white;
+            padding: 10px;
+            border-radius: 60% 40% 50% 50%;
+            box-shadow: 0 10px 15px -6px #38bdf8;
+        }
+
+        .header .wave {
+            font-size: 2rem;
+            letter-spacing: 8px;
+            color: #0ea5e9;
+            opacity: 0.6;
+            margin-top: -5px;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #0369a1;
+            background: rgba(186, 230, 253, 0.5);
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            backdrop-filter: blur(4px);
+            border: 1px solid #bae6fd;
+        }
+
+        /* Описание топа */
+        .intro-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem 2.2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 30px -10px #7dd3fc;
+            border-left: 8px solid #0284c7;
+            color: #164863;
+            font-size: 1.1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .intro-card i {
+            font-size: 3.5rem;
+            color: #0284c7;
+            background: #e0f2fe;
+            padding: 1rem;
+            border-radius: 50%;
+        }
+
+        .intro-card p {
+            flex: 1;
+        }
+
+        /* Сетка карточек */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 2rem 2rem 2rem 2rem;
+            overflow: hidden;
+            box-shadow: 0 15px 25px -12px #0284c7;
+            transition: all 0.25s ease;
+            border: 1px solid #f0f9ff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 35px -8px #0369a1;
+            border-color: #7dd3fc;
+        }
+
+        /* Верх карточки с рейтингом и номером */
+        .card-header {
+            background: linear-gradient(115deg, #0284c7, #0ea5e9);
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .rank-badge {
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: rgba(255,255,255,0.2);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30% 50% 30% 50%;
+            border: 2px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .rating {
+            background: #ffb703;
+            color: #023047;
+            font-weight: 700;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            box-shadow: 0 4px 0 #fb8500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rating i {
+            color: #fff2b5;
+            font-size: 0.9rem;
+        }
+
+        /* Тело карточки */
+        .card-body {
+            padding: 1.8rem 1.5rem 1.5rem;
+            flex: 1;
+        }
+
+        .game-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+            line-height: 1.3;
+            color: #075985;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-title i {
+            font-size: 1.8rem;
+            color: #0284c7;
+            min-width: 34px;
+        }
+
+        .game-desc {
+            color: #1e3f5e;
+            margin-bottom: 1.5rem;
+            font-size: 0.98rem;
+            opacity: 0.9;
+        }
+
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 0.5rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+            border-top: 1px dashed #bae6fd;
+            padding-top: 1rem;
+        }
+
+        .meta-item {
+            background: #e6f4ff;
+            border-radius: 30px;
+            padding: 0.25rem 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #0369a1;
+            font-weight: 500;
+        }
+
+        .platform-tag {
+            background: #0c4a6e;
+            color: white;
+            border-radius: 30px;
+            padding: 0.2rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .note {
+            font-size: 0.9rem;
+            background: #f0f9ff;
+            padding: 0.6rem 1rem;
+            border-radius: 16px;
+            color: #0369a1;
+            border-left: 3px solid #0ea5e9;
+        }
+
+        .note i {
+            margin-right: 6px;
+            color: #0ea5e9;
+        }
+
+        /* Платформы */
+        .card-footer {
+            padding: 1rem 1.5rem 1.5rem;
+            background: transparent;
+        }
+
+        /* Сноска */
+        .footnote {
+            margin-top: 3.5rem;
+            background: #0369a1;
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 2rem;
+            text-align: center;
+            font-size: 1rem;
+            border: 2px solid #a5f3fc;
+        }
+
+        .footnote a {
+            color: #fde047;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footnote a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-icons {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            word-spacing: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .intro-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <i class="fas fa-water"></i> 
+                ТОП-10 ИГР ПРО АКВАПАРКИ
+            </h1>
+            <div class="wave">🌊💧⛲</div>
+            <div class="subhead">
+                <i class="fas fa-umbrella-beach"></i> Самые мокрые и весёлые игры для ПК, консолей и телефонов
+            </div>
+        </div>
+
+        <div class="intro-card">
+            <i class="fas fa-person-swimming"></i>
+            <p>Мы собрали для вас лучшие игры, где можно строить аквапарки, управлять водными горками или просто весело плескаться. В этом топе — <strong>симуляторы, аркады, менеджеры и даже кооперативные развлечения</strong>. От классики до новинок 2025–2026 годов! Погнали🏖️</p>
+        </div>
+
+        <div class="game-grid">
+            <!-- 1. Pool Slide Story -->
+            <div class="game-card">
+                <div class="card-header">
+                    <span class="rank-badge">1</span>
+                    <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                </div>
+                <div class="card-body">
+                    <div class="game-title"><i class="fas fa-water-ladder"></i> Pool Slide Story</div>
+                    <div class="game-desc">Уютный симулятор управления аквапарком от японцев Kairosoft. Стройте горки, бассейны и кафе, наблюдайте за довольными посетителями. Пиксельная графика и глубокая экономика.</div>
+                    <div class="meta-info">
+                        <span class="meta-item"><i class="fas fa-mobile-alt"></i> iOS/Android</span>
+                        <span class="meta-item"><i class="fas fa-pc"></i> ПК</span>
+                    </div>
+                    <div class="note"><i class="fas fa-lightbulb"></i> Очень увлекательный менеджер — «ещё один ход» затягивает</div>
+                </div>
+            </div>
+
+            <!-- 2. Твой Аквапарк 2025 -->
+            <div class="game-card">
+                <div class="card-header">
+                    <span class="rank-badge">2</span>
+                    <span class="rating"><i class="fas fa-star"></i> 4.3</span>
+                </div>
+                <div class="card-body">
+                    <div class="game-title"><i class="fas fa-umbrella-beach"></i> Твой Аквапарк 2025</div>
+                    <div class="game-desc">Российская разработка для мобильных устройств. С нуля создайте собственный водный парк: киоски, шезлонги, горки, билеты. Игра с приятной графикой и понятным интерфейсом [citation:7].</div>
+                    <div class="meta-info">
+                        <span class="meta-item"><i class="fas fa-android"></i> Android</span>
+                    </div>
+                    <div class="note"><i class="fas fa-lightbulb"></i> Хит в России в 2025, более 80 положительных оценок</div>
+                </div>
+            </div>
+
+            <!-- 3. My Aquapark: Idle Water Empire -->
+            <div class="game-card">
+                <div class="card-header">
+                    <span class="rank-badge">3</span>
+                    <span class="rating"><i class="fas fa-star"></i> 4.4</span>
+                </div>
+                <div class="card-body">
+                    <div class="game-title"><i class="fas fa-coin-bill"></i> My Aquapark: Idle Empire</div>
+                    <div class="game-desc">Кликер/менеджер, где ваш аквапарк работает даже когда вы не в сети. Улучшайте горки, нанимайте персонал, открывайте новые локации. Огромный успех в конце 2025 [citation:10].</div>
+                    <div class="meta-info">
+                        <span class="meta-item"><i class="fas fa-mobile-alt"></i> iOS/Android</span>
+                    </div>
+                    <div class="note"><i class="fas fa-bolt"></i> Скачки популярности — 18.4 тыс. загрузок в декабре</div>
+                </div>
+            </div>
+
+            <!-- 4. Megaquarium (аквариум + дух аквапарка) -->
+            <div class="game-card">
+                <div class="card-header">
+                    <span class="rank-badge">4</span>
+                    <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                </div>
+                <div class="card-body">
+                    <div class="game-title"><i class="fas fa-fish"></i> Megaquarium</div>
+                    <div class="game-desc">Стройте океанариум, но с водными горками, бассейнами и развлечениями (спасибо модам!). Глубокий менеджмент с кормлением рыб, обучением персонала [citation:9].</div>
+                    <div class="meta-info">
+                        <span class="meta-item"><i class="fas fa-desktop"></i> ПК (Steam)</span>
+                        <span class="meta-item"><i class="fas fa-gamepad"></i> Mac/Linux</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. aquapark.io -->
+            <div class="game-card">
+                <div class="card-header">
+                    <span class="rank-badge">5</span>
+                    <span class="rating"><i class="fas fa-star"></i> 4.5</span>
+                </div>
+                <div class="card-body">
+                    <div class="game-title"><i class="fas fa-person-running"></i> aquapark.io</div>
+                    <div class="game-desc">Многопользовательская аркада: вы скользите по водной трассе, обгоняете соперников, падаете с горок. Просто, весело, миллионы скачиваний. Идеально, чтобы скоротать время [citation:10].</div>
+                    <div class="meta-info">
+                        <span class="meta-item"><i class="fas fa-mobile-alt"></i> iOS/Android</span>
+                        <span class="meta-item"><i class="fas fa-globe"></i> Browser</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. WaterPark Boys -->
+            <div class="game-card">
+                <div class="card-header">
+                    <span class="rank-badge">6</span>
+                    <span class="rating"><i class="fas fa-star"></i> 4.1</span>
+                </div>
+                <div class="card-body">
+                    <div class="game-title"><i class="fas fa-skateboard"></i> WaterPark Boys</div>
+                    <div class="game-desc">Симулятор скейтбординга в аквапарке! Выполняйте трюки на борде среди бассейнов, собирайте монеты и открывайте новые локации. Стабильно популярен на Android [citation:10].</div>
+                    <div class="meta-info">
+                        <span class="meta-item"><i class="fas fa-android"></i> Android</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Planet Coaster (аквапарк с модами) -->
+            <div class="game-card">
+                <div class="card-header">
+                    <span class="rank-badge">7</span>
+                    <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                </div>
+                <div class="card-body">
+                    <div class="game-title"><i class="fas fa-roller-coaster"></i> Planet Coaster</div>
+                    <div class="game-desc">Лучший строитель парков развлечений. Благодаря модам и DLC можно строить аквапарки с бассейнами, водными горками и зонами отдыха. Графика невероятная [citation:1][citation:9].</div>
+                    <div class="meta-info">
+                        <span class="meta-item"><i class="fas fa-desktop"></i> ПК</span>
+                        <span class="meta-item"><i class="fas fa-xbox"></i> Xbox/PS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. RollerCoaster Tycoon 3 + Water Park DLC -->
+            <div class="game-card">
+                <div class="card-header">
+                    <span class="rank-badge">8</span>
+                    <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                </div>
+                <div class="card-body">
+                    <div class="game-title"><i class="fas fa-droplet"></i> RCT3 + Soaked!</div>
+                    <div class="game-desc">Классика! В дополнении Soaked! появились бассейны, горки и волновые бассейны. До сих пор живёт на ПК и Switch. Можно кормить посетителей и смотреть за ними от первого лица [citation:9].</div>
+                    <div class="meta-info">
+                        <span class="meta-item"><i class="fas fa-desktop"></i> ПК</span>
+                        <span class="meta-item"><i class="fas fa-switch"></i> Switch</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. Тематический парк: Водные горки (сборник мини-игр) -->
+            <div class="game-card">
+                <div class="card-header">
+                    <span class="rank-badge">9</span>
+                    <span class="rating"><i class="fas fa-star"></i> 4.0</span>
+                </div>
+                <div class="card-body">
+                    <div class="game-title"><i class="fas fa-children"></i> Water Park Tycoon</div>
+                    <div class="game-desc">Казуальный менеджер для детей и взрослых: прокладывайте трубы, стройте киоски с мороженым, открывайте новые зоны. Очень ярко и просто.</div>
+                    <div class="meta-info">
+                        <span class="meta-item"><i class="fas fa-mobile-alt"></i> iOS/Android</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. Cities: Skylines + Parks DLC / моды -->
+            <div class="game-card">
+                <div class="card-header">
+                    <span class="rank-badge">10</span>
+                    <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                </div>
+                <div class="card-body">
+                    <div class="game-title"><i class="fas fa-city"></i> Cities: Skylines + DLC</div>
+                    <div class="game-desc">Градостроительный симулятор, где можно возвести огромный аквапарк с помощью DLC Parks или модов. Строить горки, волновые бассейны и следить за счастьем горожан [citation:1].</div>
+                    <div class="meta-info">
+                        <span class="meta-item"><i class="fas fa-desktop"></i> ПК, PS, Xbox</span>
+                    </div>
+                    <div class="note"><i class="fas fa-wrench"></i> Кооператив через моды и режимы</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Бонус: Кооперативные игры про аквапарки -->
+        <div style="background: #fef9c3; border-radius: 2rem; margin-top: 3rem; padding: 1.8rem; border: 2px solid #fde047;">
+            <h3 style="font-size: 1.8rem; color: #854d0e; display: flex; gap: 10px; align-items: center; margin-bottom: 1rem;"><i class="fas fa-people-group"></i> Кооперативные игры про аквапарки (для игры с друзьями)</h3>
+            <p style="margin-bottom: 0.5rem;">Найти кооперативный симулятор аквапарка сложно, но есть варианты [citation:1]:</p>
+            <ul style="list-style-type: none; display: flex; flex-wrap: wrap; gap: 1rem;">
+                <li style="background: #ffedd5; padding: 0.6rem 1.5rem; border-radius: 40px;"><i class="fas fa-water"></i> <strong>Theme Parkitect</strong> (кооп через обмен сохранениями)</li>
+                <li style="background: #ffedd5; padding: 0.6rem 1.5rem; border-radius: 40px;"><i class="fas fa-water"></i> <strong>Minecraft</strong> + моды на аквапарк</li>
+                <li style="background: #ffedd5; padding: 0.6rem 1.5rem; border-radius: 40px;"><i class="fas fa-water"></i> <strong>Roblox</strong> — полноценные аквапарки онлайн</li>
+       
